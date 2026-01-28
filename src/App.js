@@ -1,25 +1,28 @@
-import logo from './logo.svg';
+// src/App.js
 import './App.css';
+import { useState } from 'react';
 
-function App() {
+import ChatBotTemplate from './Pantallas/ChatBot/index.jsx';
+import ConfiguracionTemplate from './Pantallas/Configuracion/index.jsx'; // ← Agregado
+import HistorialTemplate from './Pantallas/Historial/index.jsx';
+import PerfilRanchoTemplate from './Pantallas/PerfilRancho/index.jsx';
+import NotificacionesTemplate from './Pantallas/Notificaciones/index.jsx';
+
+export default function App() {
+  const [currentView, setCurrentView] = useState('chat');
+
+  const navigateTo = (view) => {
+    console.log('Navegando a:', view);
+    setCurrentView(view);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {currentView === 'chat' && <ChatBotTemplate onNavigate={navigateTo} />}
+      {currentView === 'configuracion' && <ConfiguracionTemplate onNavigate={navigateTo} />} {/* ← Agregado */}
+      {currentView === 'historial' && <HistorialTemplate onNavigate={navigateTo} />}
+      {currentView === 'perfil-rancho' && <PerfilRanchoTemplate onNavigate={navigateTo} />}
+      {currentView === 'notificaciones' && <NotificacionesTemplate onNavigate={navigateTo} />}
+    </>
   );
 }
-
-export default App;
